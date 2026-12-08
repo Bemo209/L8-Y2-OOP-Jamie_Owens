@@ -12,7 +12,7 @@ public final class BugReport extends Ticket {
         super(id, priority, status, postingDate, tags);
         if (dangerRating < 1 || dangerRating > 10)
         {
-            throw new IllegalArgumentException("Severity score must be between 1 and 10: " + dangerRating);
+            throw new IllegalArgumentException("Danger Rating must be between 1 and 10: " + dangerRating);
         }
 
     }
