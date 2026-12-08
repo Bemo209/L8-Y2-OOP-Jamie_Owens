@@ -124,6 +124,6 @@ public class Ticket {
         return 1;
     }
 
-    protected abstract double effortAdjustment();
+    protected abstract int effortAdjustment();
 
 }
