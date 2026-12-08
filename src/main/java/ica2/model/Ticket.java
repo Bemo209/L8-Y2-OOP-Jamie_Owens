@@ -14,7 +14,6 @@ public class Ticket {
     private final Set<String> tags;
 
 
-
     //constructor
     public Ticket(int id, Priority priority, Status status, LocalDate postingDate, Set<String> tags)
     {
@@ -58,7 +57,8 @@ public class Ticket {
         this.postTime = postTime;
         this.tags = new HashSet<>(this.tags);
     }
-    //getter
+
+    //getters
     public final int getId()
     {
         return id;
@@ -125,12 +125,5 @@ public class Ticket {
     }
 
     protected abstract double effortAdjustment();
-
-
-
-
-
-
-
 
 }
