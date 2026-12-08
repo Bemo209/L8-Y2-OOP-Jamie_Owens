@@ -15,10 +15,6 @@ public class Ticket {
 
 
 
-
-
-
-
     //constructor
     public Ticket(int id, Priority priority, Status status, LocalDate postingDate, Set<String> tags)
     {
