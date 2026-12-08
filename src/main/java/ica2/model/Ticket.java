@@ -35,7 +35,7 @@ public class Ticket {
 
         if (postTime == null)
         {
-            throw new IllegalArgumentException("postingDate: null");
+            throw new IllegalArgumentException("postTime: null");
         }
 
         if (this.tags == null)
