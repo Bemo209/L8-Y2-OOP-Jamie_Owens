@@ -1,9 +1,11 @@
 # L8-Y2-OOP-Jamie_Owens
 OOP Help desk project
 
-Overview
+### **Overview**
+This project is an IT help desk ticketing system in Java. It uses a sealed class hierarchy and interfaces with methods and java collections.
 
-Class Diagram
+There are three ticket types used in this system so far, bug reports, feature requests and incident reports.
+
 ## Class diagram
 
 ```mermaid
@@ -136,4 +138,7 @@ classDiagram
     Ticket --> Status : status
 ```
 
-iopj
+Ticket is a sealed abstract class that implements comparable and summarisable, and permits 3 subclasses: Bug report, feature request, and incident reports. each class has its own effortAdjustment method for the effortestimate method and Incident also overrides baseeffort.
+
+Agent exists independantly to  any ticket and implements summarisable. Each ticket has one priority, status and an optional agent.
+
