@@ -12,10 +12,10 @@ public class Ticket {
     private Status status;
     private final LocalDate postTime;
     private final Set<String> tags;
-
+    private Agent agent;
 
     //constructor
-    public Ticket(int id, Priority priority, Status status, LocalDate postingDate, Set<String> tags)
+    protected Ticket(int id, Priority priority, Status status, LocalDate postingDate, Set<String> tags)
     {
 
         if (id <= 0)
@@ -23,12 +23,12 @@ public class Ticket {
             throw new IllegalArgumentException("id: " + id);
         }
 
-        if (this.priority == null)
+        if (priority == null)
         {
             throw new IllegalArgumentException("priority: null");
         }
 
-        if (this.status == null)
+        if (status == null)
         {
             throw new IllegalArgumentException("status: null");
         }
@@ -38,12 +38,12 @@ public class Ticket {
             throw new IllegalArgumentException("postTime: null");
         }
 
-        if (this.tags == null)
+        if (tags == null)
         {
             throw new IllegalArgumentException("tags: null");
         }
 
-        for (String tag : this.tags)
+        for (String tag : tags)
         {
             if (tag == null || tag.isBlank())
             {
@@ -52,10 +52,11 @@ public class Ticket {
         }
 
         this.id = id;
-        this.priority = this.priority;
-        this.status = this.status;
+        this.priority = priority;
+        this.status = status;
         this.postTime = postTime;
         this.tags = new HashSet<>(this.tags);
+        this.agent = agent;
     }
 
     //getters
@@ -83,6 +84,18 @@ public class Ticket {
     {
         return new HashSet<>(tags);
     }
+
+    public void setAgent(Agent agent)
+    {
+        this.agent = agent;
+    }
+
+    protected int baseEffort()
+    {
+        return 1;
+    }
+
+    protected abstract int effortAdjustment();
 
     // Equality method overrides and returns if the compared objects aee equal (true/false)
     @Override
@@ -120,10 +133,5 @@ public class Ticket {
         return baseEffort() + effortAdjustment();
     }
 
-    protected int baseEffort() {
-        return 1;
-    }
-
-    protected abstract int effortAdjustment();
 
 }
