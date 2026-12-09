@@ -3,6 +3,7 @@ package ica2.model;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
@@ -10,8 +11,8 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
 
     private final int id;
     private final Priority priority;
-    private final Status status;
-    private final LocalDate postTime;
+    private Status status;
+    private LocalDate postTime;
     private final Set<String> tags;
     private Agent agent;
 
@@ -56,8 +57,8 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
         this.priority = priority;
         this.status = status;
         this.postTime = postTime;
-        this.tags = new HashSet<>(this.tags);
-        this.agent = agent;
+        this.tags = new HashSet<>(tags);
+        this.agent = null;
     }
 
     //getters
@@ -76,7 +77,16 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
         return status;
     }
 
-    public LocalDate getPostingDate()
+    public void setStatus(Status status)
+    {
+        if (status == null)
+        {
+            throw new IllegalArgumentException("status: null");
+        }
+        this.status = status;
+    }
+
+    public LocalDate getPostTime()
     {
         return postTime;
     }
@@ -84,6 +94,11 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
     public Set<String> getTags()
     {
         return new HashSet<>(tags);
+    }
+
+    public Optional<Agent> getAgent()
+    {
+        return Optional.ofNullable(agent);
     }
 
     public void setAgent(Agent agent)
@@ -97,6 +112,8 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
     }
 
     protected abstract int effortAdjustment();
+
+
 
     // Equality method overrides and returns if the compared objects aee equal (true/false)
     @Override

@@ -1,29 +1,72 @@
 package ica2.model;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Set;
 
-public final class BugReport extends Ticket {
-    private final int dangerRating;
+public final class BugReport extends Ticket implements Escalatable {
 
-    public BugReport(int dangerRating,int id, Priority priority, Status status, LocalDate postingDate, Set<String> tags)
+    private final int dangerRating;
+    private int escalationLevel;
+
+
+    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postingDate, Set<String> tags, Agent agent
+    )
+
     {
-        this.dangerRating = dangerRating;
-        super(id, priority, status, postingDate, tags);
+        super(id, priority, status, postingDate, tags, agent);
+
         if (dangerRating < 1 || dangerRating > 10)
         {
-            throw new IllegalArgumentException("Danger Rating must be between 1 and 10: " + dangerRating);
+            throw new IllegalArgumentException("dangerRating: " + dangerRating);
         }
-
+        this.dangerRating = dangerRating;
+        this.escalationLevel = 0;
     }
 
-    public int getDangerRating() {
+    //constructor
+    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postingDate, Set<String> tags)
+    {
+        this(dangerRating, id, priority, status, postingDate, tags, null);
+    }
+
+    public int getDangerRating()
+    {
         return dangerRating;
     }
 
     @Override
-    protected double effortAdjustment() {
-        /** Higher danger rating increases the base effort **/
-        return baseEffort() * (dangerRating * 0.1);
+    protected int effortAdjustment()
+    {
+        return (baseEffort() * dangerRating) / 5;
+    }
+
+    @Override
+    public int escalationLevel()
+    {
+        return escalationLevel;
+    }
+
+    @Override
+    public void escalate()
+    {
+        escalationLevel++;
+    }
+
+    @Override
+    public String summary()
+    {
+        return "BugReport #" + getId() + " [danger=" + dangerRating + ", " + getStatus() + "]";
+    }
+
+    @Override
+    public String label()
+    {
+        return Summarisable.super.label() + " | " + Escalatable.super.label();
+    }
+
+    @Override
+    public String toString()
+    {
+        return "BugReport{" + super.toString() + ", dangerRating=" + dangerRating + ", escalationLevel=" + escalationLevel + "}";
     }
 }
