@@ -9,11 +9,11 @@ public final class BugReport extends Ticket implements Escalatable {
     private int escalationLevel;
 
 
-    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postingDate, Set<String> tags, Agent agent
+    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags, Agent agent
     )
 
     {
-        super(id, priority, status, postingDate, tags, agent);
+        super(id, priority, status, postTime, tags, agent);
 
         if (dangerRating < 1 || dangerRating > 10)
         {
@@ -24,9 +24,9 @@ public final class BugReport extends Ticket implements Escalatable {
     }
 
     //constructor
-    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postingDate, Set<String> tags)
+    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags)
     {
-        this(dangerRating, id, priority, status, postingDate, tags, null);
+        this(dangerRating, id, priority, status, postTime, tags, null);
     }
 
     public int getDangerRating()
