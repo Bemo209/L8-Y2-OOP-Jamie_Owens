@@ -36,7 +36,7 @@ public final class BugReport extends Ticket implements Summarisable, Escalatable
     @Override
     protected int effortAdjustment()
     {
-        return (baseEffort() * dangerRating) / 5;
+        return dangerRating;
     }
 
     @Override
