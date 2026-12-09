@@ -114,7 +114,20 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
 
     protected abstract int effortAdjustment();
 
-
+    //compares tickets
+    @Override
+    public int compareTo(Ticket other) {
+        if (other == null)
+        {
+            throw new IllegalArgumentException("other: null");
+        }
+        int byTime = this.postTime.compareTo(other.postTime);
+        if (byTime != 0)
+        {
+            return byTime;
+        }
+        return Integer.compare(this.id, other.id);
+    }
 
     // Equality method overrides and returns if the compared objects aee equal (true/false)
     @Override
