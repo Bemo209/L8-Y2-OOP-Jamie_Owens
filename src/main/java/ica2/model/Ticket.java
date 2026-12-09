@@ -9,7 +9,7 @@ public class Ticket {
 
     private final int id;
     private final Priority priority;
-    private Status status;
+    private final Status status;
     private final LocalDate postTime;
     private final Set<String> tags;
     private Agent agent;
