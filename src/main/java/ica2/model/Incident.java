@@ -3,7 +3,7 @@ package ica2.model;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-public final class Incident extends Ticket implements Escalatable {
+public final class Incident extends Ticket implements Summarisable, Escalatable {
 
     private final int affectedUsers;
     private int escalationLevel;
@@ -59,7 +59,7 @@ public final class Incident extends Ticket implements Escalatable {
     @Override
     public String label()
     {
-        return Summarisable.super.label() + " | " + Escalatable.super.label();
+        return super.label() + " | " + Escalatable.super.label();
     }
 
     @Override

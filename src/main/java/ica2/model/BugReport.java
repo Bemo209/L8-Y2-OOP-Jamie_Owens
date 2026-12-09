@@ -3,17 +3,15 @@ package ica2.model;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-public final class BugReport extends Ticket implements Escalatable {
+public final class BugReport extends Ticket implements Summarisable, Escalatable {
 
     private final int dangerRating;
     private int escalationLevel;
 
-
-    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags, Agent agent
-    )
-
+//primary constructor
+    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags)
     {
-        super(id, priority, status, postTime, tags, agent);
+        super(id, priority, status, postTime, tags);
 
         if (dangerRating < 1 || dangerRating > 10)
         {
@@ -23,10 +21,11 @@ public final class BugReport extends Ticket implements Escalatable {
         this.escalationLevel = 0;
     }
 
-    //constructor
-    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags)
+    //secondary constructor (with an agent)
+    public BugReport(int dangerRating, int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags, Agent agent)
     {
-        this(dangerRating, id, priority, status, postTime, tags, null);
+        this(dangerRating, id, priority, status, postTime, tags);
+        setAgent(agent);
     }
 
     public int getDangerRating()
@@ -61,7 +60,7 @@ public final class BugReport extends Ticket implements Escalatable {
     @Override
     public String label()
     {
-        return Summarisable.super.label() + " | " + Escalatable.super.label();
+        return super.label() + " | " + Escalatable.super.label();
     }
 
     @Override
