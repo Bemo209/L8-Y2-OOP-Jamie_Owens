@@ -1,5 +1,7 @@
 package ica2.model;
 
+import java.util.Comparator;
+
 public interface Escalatable {
 
     int escalationLevel();
@@ -15,4 +17,9 @@ public interface Escalatable {
     {
         return "Escalation L" + escalationLevel();
     }
+
+    static Comparator<Escalatable> byEscalationDesc() {
+        return Comparator.comparingInt(Escalatable::escalationLevel).reversed();
+    }
+
 }
