@@ -5,7 +5,8 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-public class Ticket {
+public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
+        permits BugReport {
 
     private final int id;
     private final Priority priority;
