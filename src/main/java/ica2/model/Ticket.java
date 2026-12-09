@@ -1,6 +1,7 @@
 package ica2.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,7 +18,7 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
     private Agent agent;
 
     //constructor
-    protected Ticket(int id, Priority priority, Status status, LocalDate postingDate, Set<String> tags)
+    protected Ticket(int id, Priority priority, Status status, LocalDateTime postingDate, Set<String> tags)
     {
 
         if (id <= 0)
