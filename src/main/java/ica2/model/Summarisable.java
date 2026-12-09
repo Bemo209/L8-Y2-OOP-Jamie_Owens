@@ -15,7 +15,7 @@ public interface Summarisable {
 
     default String label()
     {
-        return summary();
+        return "Summary: " + summary();
     }
 
     private String fitWidth(String text, int width)

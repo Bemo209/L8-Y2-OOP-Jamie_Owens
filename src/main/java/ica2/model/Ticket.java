@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.Set;
 
 public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
-        permits BugReport {
+        permits BugReport, FeatureRequest, Incident {
 
     private final int id;
     private final Priority priority;
