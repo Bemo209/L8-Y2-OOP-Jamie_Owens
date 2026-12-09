@@ -44,4 +44,30 @@ public class Agent implements Summarisable {
         return new HashSet<>(skills);
     }
 
+    @Override
+    public String summary() {
+        return name + " (skills: " + skills + ")";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Agent other)) {
+            return false;
+        }
+        return Objects.equals(this.name, other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
+    }
+
+    @Override
+    public String toString() {
+        return "Agent{name='" + name + "', skills=" + skills + "}";
+    }
+
 }
