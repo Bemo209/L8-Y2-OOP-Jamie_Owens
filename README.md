@@ -142,3 +142,27 @@ Ticket is a sealed abstract class that implements comparable and summarisable, a
 
 Agent exists independantly to  any ticket and implements summarisable. Each ticket has one priority, status and an optional agent.
 
+## Workflow diagram
+
+```mermaid
+stateDiagram-v2
+    accTitle: Help desk ticket status workflow
+    accDescr: A new ticket starts as OPEN. From OPEN it can move to IN_PROGRESS or DONE. From IN_PROGRESS it can move to BLOCKED, DONE, or back to OPEN. A BLOCKED ticket can return to IN_PROGRESS. A DONE ticket is final.
+
+    [*] --> OPEN
+    OPEN --> IN_PROGRESS : start work
+    OPEN --> DONE : close immediately
+    IN_PROGRESS --> BLOCKED : blocker found
+    IN_PROGRESS --> DONE : resolve
+    IN_PROGRESS --> OPEN : unassign
+    BLOCKED --> IN_PROGRESS : unblock
+    DONE --> [*]
+```
+
+A new ticket starts with an open status. an open ticket can move to being in progress when work starts or it can go directly to done if resolved immediately.
+
+An in progress ticket can become blocked, move to done when completed or return to open if unassigned.
+
+A blocked ticket can return to being in progress once unblocked, but cant skip directly to done without manual  verification.
+
+A finished ticket is final and its status is locked.
