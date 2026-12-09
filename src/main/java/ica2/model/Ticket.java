@@ -13,12 +13,12 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
     private final int id;
     private final Priority priority;
     private Status status;
-    private LocalDate postTime;
+    private LocalDateTime postTime;
     private final Set<String> tags;
     private Agent agent;
 
     //constructor
-    protected Ticket(int id, Priority priority, Status status, LocalDateTime postingDate, Set<String> tags)
+    protected Ticket(int id, Priority priority, Status status, LocalDateTime postTime, Set<String> tags)
     {
 
         if (id <= 0)
@@ -87,7 +87,7 @@ public sealed abstract class Ticket implements Comparable<Ticket>, Summarisable
         this.status = status;
     }
 
-    public LocalDate getPostTime()
+    public LocalDateTime getPostTime()
     {
         return postTime;
     }
