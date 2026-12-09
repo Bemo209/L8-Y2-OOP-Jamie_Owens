@@ -5,4 +5,10 @@ public interface Escalatable {
     int escalationLevel();
 
     void escalate();
+
+    default boolean needsManager()
+    {
+        return escalationLevel() >= 2;
+    }
+
 }
