@@ -11,4 +11,8 @@ public interface Escalatable {
         return escalationLevel() >= 2;
     }
 
+    default String label()
+    {
+        return "Escalation L" + escalationLevel();
+    }
 }
